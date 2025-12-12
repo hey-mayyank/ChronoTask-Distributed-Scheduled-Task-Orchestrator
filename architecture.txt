@@ -1,0 +1,23 @@
+                   +------------------+
+                   |   REST API       |
+                   |  (Create Tasks)  |
+                   +---------+--------+
+                             |
+                             |
+                     Stores Task Metadata
+                             |
+                    +--------v----------+
+                    |    PostgreSQL     |
+                    +--------+----------+
+                             |
+                     Scheduler scans DB
+                             |
+                    +--------v----------+
+                    |     Redis Queue   |
+                    +--------+----------+
+                             |
+                        Workers execute
+                             |
+          +------------------v------------------+
+          |      Webhook call or Internal Job   |
+          +--------------------------------------+
